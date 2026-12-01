@@ -839,6 +839,10 @@ function gecisGeldi(dv) {
 
 function gecisMetni(o) {
   const d = (n) => `${n < 0 ? "−" : ""}${Math.abs(n)}`;
+  if (o.tur === 4) {
+    /* 01.12 yakinlik halkasi: dusus alani = halka (m), hata = onceki uzaklik */
+    return `${o.saat} · Router ${o.kimlik} yakınında durdun (${d(o.once)} dBm) · KONUM ${o.dusus} m'ye ÇEKİLDİ (önceki ${o.hata.toFixed(1).replace(".", ",")} m)`;
+  }
   if (o.tur === 1) {
     return `${o.saat} · Router ${o.kimlik}'in hizasından geçtin (${d(o.once)} → ${d(o.sonra)} dBm, ${o.dusus} dB düşüş, dönüş ${o.donus}°)` +
       duzeltmeMetni(o);
@@ -864,7 +868,7 @@ function gecisCiz() {
   kutu.appendChild(b);
   for (const o of gecisler) {
     const s = document.createElement("div");
-    s.className = o.tur === 1 ? "gecis-oldu" : "gecis-elendi";
+    s.className = o.tur === 1 || o.tur === 4 ? "gecis-oldu" : "gecis-elendi";
     s.textContent = gecisMetni(o);
     kutu.appendChild(s);
   }
@@ -995,7 +999,9 @@ function yurumeOzet(k) {
   }
   if (k.isaretler.length) satirlar.push(`Yanındayım işareti: ${k.isaretler.map((t) => t.toFixed(1)).join(", ")}. sn`);
   for (const g of k.gecisler || []) {
-    let s = g.tur === 1
+    let s = g.tur === 4
+      ? `YAKINLIK: Router ${g.kimlik} ${g.t.toFixed(1)}. sn, konum ${g.dusus} m'ye çekildi (önceki ${(g.hata ?? 0).toFixed(1)} m)`
+      : g.tur === 1
       ? `ALGILANAN GEÇİŞ: Router ${g.kimlik} ${g.t.toFixed(1)}. sn, ${g.dusus} dB, dönüş ${g.donus}°` + duzeltmeMetni(g)
       : `Sayılmayan basamak: Router ${g.kimlik} ${g.t.toFixed(1)}. sn, ${g.dusus} dB, ${g.tur === 2 ? `döndün ${g.donus}°` : "yürümüyordun"}`;
     if (k.isaretler.length) {
@@ -1070,9 +1076,9 @@ function yurumeCiz(k) {
   }
   /* Algilanan gecisler: duz cizgi (gecis yesil, sayilmayan gri) + ust etiket */
   for (const g of k.gecisler || []) {
-    const renk = g.tur === 1 ? "var(--basari)" : "var(--soluk)";
+    const renk = g.tur === 1 ? "var(--basari)" : g.tur === 4 ? "var(--vurgu)" : "var(--soluk)";
     ekle("line", { x1: x(g.t), x2: x(g.t), y1: ust, y2: Y - alt, stroke: renk, "stroke-width": 2.5, opacity: 0.8 });
-    ekle("text", { x: x(g.t) + 3, y: Y - alt - 4, "font-size": 10, fill: renk, "font-weight": 600 }, g.tur === 1 ? "geçiş" : "dönme");
+    ekle("text", { x: x(g.t) + 3, y: Y - alt - 4, "font-size": 10, fill: renk, "font-weight": 600 }, g.tur === 1 ? "geçiş" : g.tur === 4 ? "yakın" : "dönme");
   }
   /* Router cizgileri + noktalar */
   let i = 0;

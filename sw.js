@@ -11,7 +11,7 @@
  *
  * App'i guncelledigimizde SURUM'u artiririz; eski kayit silinir.
  */
-const SURUM = "adim-sayaci-v21";  /* v21 (25.11.2026): gecisle konum duzeltme, 12 bayt gecis paketi */
+const SURUM = "adim-sayaci-v22";  /* v22 (01.12.2026): yakinlik halkasi bildirimi */
 const DOSYALAR = [
   "./",
   "./index.html",
