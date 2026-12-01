@@ -11,7 +11,7 @@
  *
  * App'i guncelledigimizde SURUM'u artiririz; eski kayit silinir.
  */
-const SURUM = "adim-sayaci-v23";  /* v23 (01.12.2026): donerek yon olcumu */
+const SURUM = "adim-sayaci-v24";  /* v24 (01.12.2026): Thingy router yonu bildirimi */
 const DOSYALAR = [
   "./",
   "./index.html",

@@ -281,6 +281,7 @@ button:focus-visible { outline: 3px solid var(--vurgu); outline-offset: 2px; }
     </div>
     <div id="routerListe" class="router-liste" hidden></div>
     <div id="gecisKutu" class="gecis-kutu" hidden></div>
+    <div id="yonKutu" class="gecis-kutu" hidden></div>
     <div id="rssiOlcum" class="rssi-olcum" hidden>
       <button id="rssiBaslatBtn" type="button" class="ikincil">Ölçüm başlat (30 sn)</button>
       <span id="rssiOlcumDurum">Sabit dur, başlat'a bas. Her router için sonuç aşağıya eklenir.</span>
@@ -735,6 +736,11 @@ function routerlarGeldi(olay) {
     gecisGeldi(dv);
     return;
   }
+  /* 01.12: router yonu paketi: 8 bayt ve ilk bayt 'Y' */
+  if (dv.byteLength === 8 && dv.getUint8(0) === 0x59) {
+    yonPaketiGeldi(dv);
+    return;
+  }
   if (dv.byteLength < 4) return;
   const no = dv.getUint8(0);
   const adet = Math.min(dv.getUint8(1), Math.floor((dv.byteLength - 4) / 5));
@@ -1159,6 +1165,54 @@ function yonKaydet(y) {
   const t = performance.now();
   yonGecmis.push({ t, yon: y });
   yonGecmis = yonGecmis.filter((a) => t - a.t <= 3000);
+  yonKutuCiz();   /* "su an saginda/solunda" kismi donunce guncellensin */
+}
+
+/* ---------- 01.12: Thingy'nin buldugu router yonleri (router_yon.c) ----------
+ * Paket: 0 'Y', 1 sayac, 2-3 kimlik, 4-5 yon (derece), 6 genlik dB, 7 dolu (8 yondan) */
+const routerYonleri = new Map();   /* kimlik -> {yon, genlik, dolu, t} */
+let sonYonSayac = null;
+
+function yonPaketiGeldi(dv) {
+  const sayac = dv.getUint8(1);
+  if (sayac === sonYonSayac) return;
+  sonYonSayac = sayac;
+  const kimlik = dv.getUint16(2, true).toString(16).toUpperCase().padStart(4, "0");
+  routerYonleri.set(kimlik, { yon: dv.getUint16(4, true), genlik: dv.getUint8(6), dolu: dv.getUint8(7), t: performance.now() });
+  yonKutuCiz();
+}
+
+/* Kisinin su anki yonune gore: "onunde", "sag onunde 40 derece" ... */
+function goreliYon(fark) {
+  const a = Math.abs(fark);
+  if (a <= 22) return "tam önünde";
+  if (a >= 158) return "tam arkanda";
+  const taraf = fark > 0 ? "sağ" : "sol";
+  if (a < 68) return `${taraf} önünde (${a}°)`;
+  if (a <= 112) return `${taraf}ında (${a}°)`;
+  return `${taraf} arkanda (${a}°)`;
+}
+
+function yonKutuCiz() {
+  const kutu = $("yonKutu");
+  if (!routerYonleri.size) { kutu.hidden = true; return; }
+  kutu.hidden = false;
+  kutu.replaceChildren();
+  const b = document.createElement("b");
+  b.textContent = "Router yönleri (durup etrafa bakınca bulunur)";
+  kutu.appendChild(b);
+  const simdi = performance.now();
+  const ben = yonGecmis.length ? yonGecmis[yonGecmis.length - 1].yon : null;
+  for (const [kimlik, y] of routerYonleri) {
+    const s = document.createElement("div");
+    const sn = Math.round((simdi - y.t) / 1000);
+    s.className = sn < 60 ? "gecis-oldu" : "gecis-elendi";
+    let metin = `Router ${kimlik}: ${y.yon}° ${yonAdi(y.yon)} yönünde`;
+    if (ben !== null) metin += ` · şu an ${goreliYon(aciFark(y.yon, ben))}`;
+    metin += ` · ${y.genlik} dB fark, ${y.dolu}/8 yön · ${sn} sn önce`;
+    s.textContent = metin;
+    kutu.appendChild(s);
+  }
 }
 
 /* Son 1.5 sn'de yon sabitse (en fazla 10 derece oynama) son yonu verir, degilse null */
