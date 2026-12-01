@@ -11,7 +11,7 @@
  *
  * App'i guncelledigimizde SURUM'u artiririz; eski kayit silinir.
  */
-const SURUM = "adim-sayaci-v22";  /* v22 (01.12.2026): yakinlik halkasi bildirimi */
+const SURUM = "adim-sayaci-v23";  /* v23 (01.12.2026): donerek yon olcumu */
 const DOSYALAR = [
   "./",
   "./index.html",
