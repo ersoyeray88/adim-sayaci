@@ -11,7 +11,7 @@
  *
  * App'i guncelledigimizde SURUM'u artiririz; eski kayit silinir.
  */
-const SURUM = "adim-sayaci-v25";  /* v25 (14.12.2026): router yonu: eski isareti, hesaplanma zamani */
+const SURUM = "adim-sayaci-v26";  /* v26 (14.12.2026): router yonu: eski, hesaplanma zamani, toplaniyor */
 const DOSYALAR = [
   "./",
   "./index.html",
