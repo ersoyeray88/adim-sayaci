@@ -167,6 +167,8 @@ button:focus-visible { outline: 3px solid var(--vurgu); outline-offset: 2px; }
 .yurume-kayit { display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: var(--soluk);
   border-top: 1px solid var(--cizgi); padding-top: 8px; }
 .yurume-kayit .dugmeler { display: flex; gap: 6px; }
+.yurume-kayit .ayar { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.yurume-kayit select { min-height: 36px; font-size: 14px; }
 .yurume-kayit button { min-height: 40px; padding: 8px 10px; font-size: 14px; }
 .yurume-kayit svg { width: 100%; height: auto; background: var(--yuzey); border-radius: 8px; }
 .yurume-kayit .kayit { border: 1px solid var(--cizgi); border-radius: 8px; padding: 8px;
@@ -289,6 +291,12 @@ button:focus-visible { outline: 3px solid var(--vurgu); outline-offset: 2px; }
       <div class="yurume-kayit">
         <b>Yürüme kaydı</b>
         <span id="yurumeDurum">Router'dan uzakta başla, Başlat'a bas, yanından yavaşça geçip öbür tarafa yürü. Yanından geçerken "Yanındayım"a bas.</span>
+        <div class="ayar">
+          Router
+          <select id="yurumeTaraf"><option value="">taraf?</option><option value="sag">sağımda</option><option value="sol">solumda</option></select>
+          yan mesafe
+          <select id="yurumeMesafe"><option value="">?</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>7</option><option>10</option></select> m
+        </div>
         <div class="dugmeler">
           <button id="yurumeBaslatBtn" type="button" class="ikincil">Başlat</button>
           <button id="yurumeIsaretBtn" type="button" class="ikincil" disabled>Yanındayım</button>
@@ -923,7 +931,8 @@ function yurumeSaniye() {
 
 function yurumeBaslat() {
   /* basAnlik: kayit basindaki sayaclar; bitiste farkla tarama sagligi hesaplanir */
-  yurume = { t0: performance.now(), routerlar: new Map(), isaretler: [], basAnlik: sonAnlik, ulasan: 0, taban: new Map(), gecisler: [] };
+  yurume = { t0: performance.now(), routerlar: new Map(), isaretler: [], basAnlik: sonAnlik, ulasan: 0, taban: new Map(), gecisler: [],
+    iz: [], taraf: $("yurumeTaraf").value, mesafe: $("yurumeMesafe").value };   /* 14.12: iz = [{t, yon, adim}] */
   /* Basta duyulan router'larin sayaclari: taban */
   if (sonAnlik) for (const [r, d] of sonAnlik.duyulma) yurume.taban.set(r, { d, no: sonAnlik.no });
   $("yurumeBaslatBtn").disabled = true;
@@ -958,6 +967,7 @@ function yurumeBitir() {
     isaretler: k.isaretler,
     gecisler: k.gecisler,
     tani: yurumeTani(k),
+    iz: k.iz, taraf: k.taraf, mesafe: k.mesafe,
   };
   yurumeKayitlari.unshift(kayit);                       /* en yeni basa */
   yurumeKayitlari = yurumeKayitlari.slice(0, YURUME_EN_FAZLA);
@@ -980,7 +990,8 @@ function yurumeListele() {
     const baslik = document.createElement("div");
     baslik.className = "kayit-baslik";
     const ad = document.createElement("span");
-    ad.textContent = `${k.no}. kayıt · ${k.saat} · ${k.sure.toFixed(0)} sn`;
+    ad.textContent = `${k.no}. kayıt · ${k.saat} · ${k.sure.toFixed(0)} sn` +
+      (k.taraf ? ` · router ${k.taraf === "sag" ? "sağda" : "solda"}` : "") + (k.mesafe ? ` · ${k.mesafe} m yandan` : "");
     const kopya = document.createElement("button");
     kopya.type = "button";
     kopya.className = "ikincil";
@@ -1127,6 +1138,8 @@ function yurumeCiz(k) {
 /* Kopyalanacak duz metin: her satir "router,saniye,dBm" */
 function yurumeMetin(k) {
   const s = ["router,saniye,dbm"];
+  if (k.taraf || k.mesafe) s.push(`AYAR,taraf=${k.taraf || "?"},mesafe=${k.mesafe || "?"}`);
+  for (const p of k.iz || []) s.push(`IZ,${p.t.toFixed(1)},yon=${Math.round(p.yon)},adim=${p.adim ?? ""}`);
   for (const [kimlik, o] of k.routerlar) for (const p of o) s.push(`${kimlik},${p.t.toFixed(1)},${p.rssi}`);
   for (const t of k.isaretler) s.push(`ISARET,${t.toFixed(1)},`);
   for (const g of k.gecisler || []) s.push(`GECIS,${g.t.toFixed(1)},${g.kimlik},tur=${g.tur},dusus=${g.dusus},donus=${g.donus},duzeltme=${g.duzeltme ?? ""},hata=${g.hata ?? ""}`);
@@ -1156,6 +1169,7 @@ const YON_ANAHTAR = "yon_olcumleri_v1";
 const YON_DILIM = 45;                 /* 8 dilim x 45 derece (her 45 derecede durulacak) */
 let yonGecmis = [];                   /* [{t, yon}] son 3 sn */
 let yonOlc = null;                    /* suren olcum */
+let sonAdimSayisi = null;             /* 14.12: yurume kaydina adim yazmak icin */
 let yonGercek = null;                 /* "Router'a donugum" ile alinan yon */
 let yonOlcumleri = oku(YON_ANAHTAR, []);
 
@@ -1164,6 +1178,7 @@ function aciFark(a, b) { return ((a - b + 540) % 360) - 180; }   /* -180..180 */
 function yonKaydet(y) {
   const t = performance.now();
   yonGecmis.push({ t, yon: y });
+  if (yurume) yurume.iz.push({ t: yurumeSaniye(), yon: y, adim: sonAdimSayisi });
   yonGecmis = yonGecmis.filter((a) => t - a.t <= 3000);
   yonKutuCiz();   /* "su an saginda/solunda" kismi donunce guncellensin */
 }
@@ -1487,6 +1502,7 @@ function canliGuncelle(d) {
   $("guvenDolu").style.width = d.guven + "%";
   $("guvenYazi").textContent = "%" + d.guven;
   $("adim").textContent    = sayiYaz(d.adim);
+  sonAdimSayisi = d.adim;
   $("ziplama").textContent = sayiYaz(d.ziplama);
   $("comelme").textContent = sayiYaz(d.comelme);
   $("pil").textContent     = d.pil === 255 ? "–" : "%" + d.pil;
