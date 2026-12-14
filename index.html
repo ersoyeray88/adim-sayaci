@@ -1177,6 +1177,12 @@ function yonPaketiGeldi(dv) {
   const sayac = dv.getUint8(1);
   if (sayac === sonYonSayac) return;
   sonYonSayac = sayac;
+  /* 14.12: yon 0xFFFF = Thingy "yurudun, eski yonler gecersiz" dedi */
+  if (dv.getUint16(4, true) === 0xFFFF) {
+    for (const y of routerYonleri.values()) y.eski = true;
+    yonKutuCiz();
+    return;
+  }
   const kimlik = dv.getUint16(2, true).toString(16).toUpperCase().padStart(4, "0");
   routerYonleri.set(kimlik, { yon: dv.getUint16(4, true), genlik: dv.getUint8(6), dolu: dv.getUint8(7), t: performance.now() });
   yonKutuCiz();
@@ -1206,10 +1212,11 @@ function yonKutuCiz() {
   for (const [kimlik, y] of routerYonleri) {
     const s = document.createElement("div");
     const sn = Math.round((simdi - y.t) / 1000);
-    s.className = sn < 60 ? "gecis-oldu" : "gecis-elendi";
+    s.className = y.eski ? "gecis-elendi" : "gecis-oldu";
     let metin = `Router ${kimlik}: ${y.yon}° ${yonAdi(y.yon)} yönünde`;
-    if (ben !== null) metin += ` · şu an ${goreliYon(aciFark(y.yon, ben))}`;
-    metin += ` · ${y.genlik} dB fark, ${y.dolu}/8 yön · ${sn} sn önce`;
+    if (y.eski) metin += " · ESKİ (yürüdün, yeniden etrafa bak)";
+    else if (ben !== null) metin += ` · şu an ${goreliYon(aciFark(y.yon, ben))}`;
+    metin += ` · ${y.genlik} dB fark, ${y.dolu}/8 yön dolu · hesaplandı: ${sn} sn önce`;
     s.textContent = metin;
     kutu.appendChild(s);
   }
