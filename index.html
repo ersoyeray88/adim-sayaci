@@ -1173,6 +1173,7 @@ function yonKaydet(y) {
 const routerYonleri = new Map();   /* kimlik -> {yon, genlik, dolu, t} */
 let sonYonSayac = null;
 const yonToplaniyor = new Map();   /* kimlik -> {olcum, dolu, t}: yon henuz cikmamis */
+let yonSilindiT = null;            /* Thingy olcumleri en son ne zaman sildi */
 
 function yonPaketiGeldi(dv) {
   const sayac = dv.getUint8(1);
@@ -1182,6 +1183,7 @@ function yonPaketiGeldi(dv) {
   if (dv.getUint16(4, true) === 0xFFFF) {
     for (const y of routerYonleri.values()) y.eski = true;
     yonToplaniyor.clear();
+    yonSilindiT = performance.now();
     yonKutuCiz();
     return;
   }
@@ -1211,8 +1213,8 @@ function goreliYon(fark) {
 function yonKutuCiz() {
   const kutu = $("yonKutu");
   const simdiT = performance.now();
-  for (const [k, v] of yonToplaniyor) if (simdiT - v.t > 4000) yonToplaniyor.delete(k);
-  if (!routerYonleri.size && !yonToplaniyor.size) { kutu.hidden = true; return; }
+  for (const [k, v] of yonToplaniyor) if (simdiT - v.t > 8000) yonToplaniyor.delete(k);
+  if (!routerYonleri.size && !yonToplaniyor.size && yonSilindiT === null) { kutu.hidden = true; return; }
   kutu.hidden = false;
   kutu.replaceChildren();
   const b = document.createElement("b");
@@ -1234,6 +1236,12 @@ function yonKutuCiz() {
   for (const [kimlik, v] of yonToplaniyor) {
     const s = document.createElement("div");
     s.textContent = `Router ${kimlik}: ölçüm toplanıyor · ${v.dolu}/8 yön dolu, ${v.olcum} ölçüm (5/8 olunca yön çıkar)`;
+    kutu.appendChild(s);
+  }
+  if (yonSilindiT !== null) {
+    const s = document.createElement("div");
+    s.className = "gecis-elendi";
+    s.textContent = `Ölçümler silindi (yer değiştirdin): ${Math.round((simdiT - yonSilindiT) / 1000)} sn önce`;
     kutu.appendChild(s);
   }
 }
