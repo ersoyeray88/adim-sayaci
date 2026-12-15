@@ -745,6 +745,11 @@ function routerlarGeldi(olay) {
     gecisGeldi(dv);
     return;
   }
+  /* 15.12: yonlerden konum paketi: 10 bayt ve ilk bayt 'K' */
+  if (dv.byteLength === 10 && dv.getUint8(0) === 0x4B) {
+    yonKonumGeldi(dv);
+    return;
+  }
   /* 01.12: router yonu paketi: 8 bayt ve ilk bayt 'Y' */
   if (dv.byteLength === 8 && dv.getUint8(0) === 0x59) {
     yonPaketiGeldi(dv);
@@ -885,7 +890,9 @@ function gecisMetni(o) {
     return `${o.saat} · Router ${o.kimlik} yakınında durdun (${d(o.once)} dBm) · KONUM ${o.dusus} m'ye ÇEKİLDİ (önceki ${o.hata.toFixed(1).replace(".", ",")} m)`;
   }
   if (o.tur === 1) {
-    return `${o.saat} · Router ${o.kimlik}'in hizasından geçtin (${d(o.once)} → ${d(o.sonra)} dBm, ${o.dusus} dB düşüş, dönüş ${o.donus}°)` +
+    /* 15.12 saha: dusus >= 13 dB ise cogunlukla 1-2 m yandan gecilmis (14 kayitta 11 dogru) */
+    const yakinlik = o.dusus >= 13 ? "muhtemelen yakından (1-2 m)" : "muhtemelen uzaktan (3 m+)";
+    return `${o.saat} · Router ${o.kimlik}'in hizasından geçtin (${d(o.once)} → ${d(o.sonra)} dBm, ${o.dusus} dB düşüş, dönüş ${o.donus}°) · ${yakinlik}` +
       duzeltmeMetni(o);
   }
   const neden = o.tur === 2 ? `döndün (${o.donus}°)` : "yürümüyordun";
@@ -1206,6 +1213,20 @@ let sonYonSayac = null;
 const yonToplaniyor = new Map();   /* kimlik -> {olcum, dolu, t}: yon henuz cikmamis */
 let yonSilindiT = null;            /* Thingy olcumleri en son ne zaman sildi */
 
+/* 15.12: Thingy'nin yonlerden buldugu konum (yon_konum.c)
+ * Paket: 0 'K', 1 sayac, 2 adet (0 gecersiz, 1 cizgi, 2 kesisim), 3 bos,
+ *        4-5 x dm, 6-7 y dm (int16; dogu / kuzey), 8-9 fark dm */
+let yonKonum = null;
+let sonKonumSayac = null;
+function yonKonumGeldi(dv) {
+  const sayac = dv.getUint8(1);
+  if (sayac === sonKonumSayac) return;
+  sonKonumSayac = sayac;
+  yonKonum = { adet: dv.getUint8(2), x: dv.getInt16(4, true) / 10, y: dv.getInt16(6, true) / 10,
+               fark: dv.getUint16(8, true) / 10, t: performance.now() };
+  yonKutuCiz();
+}
+
 function yonPaketiGeldi(dv) {
   const sayac = dv.getUint8(1);
   if (sayac === sonYonSayac) return;
@@ -1245,7 +1266,7 @@ function yonKutuCiz() {
   const kutu = $("yonKutu");
   const simdiT = performance.now();
   for (const [k, v] of yonToplaniyor) if (simdiT - v.t > 8000) yonToplaniyor.delete(k);
-  if (!routerYonleri.size && !yonToplaniyor.size && yonSilindiT === null) { kutu.hidden = true; return; }
+  if (!routerYonleri.size && !yonToplaniyor.size && yonSilindiT === null && !yonKonum) { kutu.hidden = true; return; }
   kutu.hidden = false;
   kutu.replaceChildren();
   const b = document.createElement("b");
@@ -1267,6 +1288,21 @@ function yonKutuCiz() {
   for (const [kimlik, v] of yonToplaniyor) {
     const s = document.createElement("div");
     s.textContent = `Router ${kimlik}: ölçüm toplanıyor · ${v.dolu}/8 yön dolu, ${v.olcum} ölçüm (5/8 olunca yön çıkar)`;
+    kutu.appendChild(s);
+  }
+  if (yonKonum) {
+    const s = document.createElement("div");
+    const sn = Math.round((simdiT - yonKonum.t) / 1000);
+    if (yonKonum.adet === 0) {
+      s.className = "gecis-elendi";
+      s.textContent = `Yönlerden konum: yok (yürüdün, yeniden etrafa bak) · ${sn} sn önce`;
+    } else {
+      const m = (v) => Math.abs(v).toFixed(1).replace(".", ",");
+      s.className = "gecis-oldu";
+      s.textContent = `YÖNLERDEN KONUM (${yonKonum.adet === 2 ? "2 router kesişimi" : "1 router çizgisi"}): ` +
+        `başlangıca uzaklık ${m(Math.hypot(yonKonum.x, yonKonum.y))} m · ` +
+        `adım sayacının konumundan farkı ${m(yonKonum.fark)} m · ${sn} sn önce (sadece gösterim, konum değişmedi)`;
+    }
     kutu.appendChild(s);
   }
   if (yonSilindiT !== null) {
