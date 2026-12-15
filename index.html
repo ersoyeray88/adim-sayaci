@@ -303,6 +303,7 @@ button:focus-visible { outline: 3px solid var(--vurgu); outline-offset: 2px; }
           <button id="yurumeBitirBtn" type="button" class="ikincil" disabled>Bitir</button>
         </div>
         <div id="yurumeKayitlar" class="yurume-kayit"></div>
+        <button id="yurumeHepsiKopyaBtn" type="button" class="ikincil" hidden>Tüm kayıtları kopyala</button>
         <button id="yurumeSilBtn" type="button" class="ikincil dikkat" hidden>Tüm kayıtları sil</button>
       </div>
       <div class="yurume-kayit">
@@ -982,6 +983,7 @@ function yurumeListele() {
   const kutu = $("yurumeKayitlar");
   kutu.replaceChildren();
   $("yurumeSilBtn").hidden = yurumeKayitlari.length === 0;
+  $("yurumeHepsiKopyaBtn").hidden = yurumeKayitlari.length === 0;
   if (yurumeKayitlari.length) $("rssiOlcum").hidden = false;   /* Thingy bagli olmasa da eski kayitlar gorunsun */
   for (const k of yurumeKayitlari) {
     const div = document.createElement("div");
@@ -1156,6 +1158,20 @@ async function yurumeKopyala(k, dugme) {
     dugme.textContent = "Olmadı";
   }
   setTimeout(() => { dugme.textContent = "Kopyala"; }, 2000);
+}
+
+/* 15.12: butun yurume kayitlarini tek seferde kopyala (eskiden yeniye) */
+async function yurumeHepsiniKopyala() {
+  const d = $("yurumeHepsiKopyaBtn");
+  const metin = [...yurumeKayitlari].reverse()
+    .map((k) => `Kayit ${k.no} (${k.saat})\n` + yurumeMetin(k)).join("\n\n");
+  try {
+    await navigator.clipboard.writeText(metin);
+    d.textContent = `Kopyalandı (${yurumeKayitlari.length} kayıt)`;
+  } catch {
+    d.textContent = "Olmadı";
+  }
+  setTimeout(() => { d.textContent = "Tüm kayıtları kopyala"; }, 2500);
 }
 
 /* ---------- 01.12: Donerek yon olcumu ----------
@@ -1857,6 +1873,7 @@ $("yurumeBaslatBtn").addEventListener("click", yurumeBaslat);
 $("yurumeIsaretBtn").addEventListener("click", yurumeIsaret);
 $("yurumeBitirBtn").addEventListener("click", yurumeBitir);
 $("yurumeSilBtn").addEventListener("click", yurumeHepsiniSil);
+$("yurumeHepsiKopyaBtn").addEventListener("click", yurumeHepsiniKopyala);
 $("yonOlcGercekBtn").addEventListener("click", yonGercekAl);
 $("yonOlcBaslatBtn").addEventListener("click", yonOlcBaslat);
 $("yonOlcBitirBtn").addEventListener("click", yonOlcBitir);

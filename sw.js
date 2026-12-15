@@ -11,7 +11,7 @@
  *
  * App'i guncelledigimizde SURUM'u artiririz; eski kayit silinir.
  */
-const SURUM = "adim-sayaci-v28";  /* v28 (14.12.2026): yurume kaydina yon, adim, taraf, yan mesafe */
+const SURUM = "adim-sayaci-v29";  /* v29 (15.12.2026): tum yurume kayitlarini kopyala */
 const DOSYALAR = [
   "./",
   "./index.html",
