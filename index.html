@@ -818,7 +818,9 @@ function yonKutuCiz() {
       s.className = "gecis-oldu";
       s.textContent = `YÖNLERDEN KONUM (${yonKonum.adet === 2 ? "2 router kesişimi" : "1 router çizgisi"}): ` +
         `başlangıca uzaklık ${m(Math.hypot(yonKonum.x, yonKonum.y))} m · ` +
-        (yonKonum.duzeltildi ? `KONUM DÜZELTİLDİ: ${m(yonKonum.fark)} m` : `adım sayacıyla farkı ${m(yonKonum.fark)} m (düzeltilmedi)`) +
+        (yonKonum.duzeltildi ? `KONUM DÜZELTİLDİ: ${m(yonKonum.fark)} m`
+          : yonKonum.adet === 1 ? `adım sayacıyla farkı ${m(yonKonum.fark)} m (tek router uzaklığı bilmez, düzeltilmedi)`
+          : `adım sayacıyla farkı ${m(yonKonum.fark)} m (düzeltilmedi)`) +
         ` · ${sn} sn önce`;
     }
     kutu.appendChild(s);
