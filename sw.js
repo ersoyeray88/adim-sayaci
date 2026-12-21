@@ -11,7 +11,7 @@
  *
  * App'i guncelledigimizde SURUM'u artiririz; eski kayit silinir.
  */
-const SURUM = "adim-sayaci-v31";  /* v31 (15.12.2026): yonlerden konum tek uzaklik olarak */
+const SURUM = "adim-sayaci-v32";  /* v32 (21.12.2026): test araclari kaldirildi, yonlerden konum duzeltmesi */
 const DOSYALAR = [
   "./",
   "./index.html",

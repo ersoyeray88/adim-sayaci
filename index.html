@@ -158,28 +158,12 @@ button:focus-visible { outline: 3px solid var(--vurgu); outline-offset: 2px; }
 .router-liste div { display: flex; justify-content: space-between; font-variant-numeric: tabular-nums; }
 .router-liste b { color: var(--yazi); font-weight: 600; }
 .router-liste .bagli b { color: var(--basari); }
-.router-liste .tani { display: block; margin-top: 2px; font-size: 12px; }
 .gecis-kutu { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--soluk);
   border-top: 1px solid var(--cizgi); padding-top: 8px; }
 .gecis-kutu b { color: var(--yazi); }
 .gecis-kutu .gecis-oldu { color: var(--basari); font-weight: 600; }
 .gecis-kutu .gecis-elendi { color: var(--soluk); }
-.yurume-kayit { display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: var(--soluk);
-  border-top: 1px solid var(--cizgi); padding-top: 8px; }
-.yurume-kayit .dugmeler { display: flex; gap: 6px; }
-.yurume-kayit .ayar { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
-.yurume-kayit select { min-height: 36px; font-size: 14px; }
-.yurume-kayit button { min-height: 40px; padding: 8px 10px; font-size: 14px; }
-.yurume-kayit svg { width: 100%; height: auto; background: var(--yuzey); border-radius: 8px; }
-.yurume-kayit .kayit { border: 1px solid var(--cizgi); border-radius: 8px; padding: 8px;
-  display: flex; flex-direction: column; gap: 6px; }
-.yurume-kayit .kayit-baslik { display: flex; justify-content: space-between; align-items: center; color: var(--yazi); font-weight: 600; }
-.yurume-kayit .kayit-baslik button { min-height: 32px; padding: 4px 10px; font-size: 13px; }
-.yurume-kayit select { min-height: 40px; padding: 6px 8px; font-size: 14px; border-radius: 8px;
-  background: var(--yuzey); color: var(--yazi); border: 1px solid var(--cizgi); }
-.yurume-kayit .ozet { color: var(--yazi); font-variant-numeric: tabular-nums; white-space: pre-line; }
-.rssi-olcum li { white-space: pre-line; margin-bottom: 4px; }
-.rssi-olcum ol { margin: 0; padding-left: 20px; color: var(--yazi); font-variant-numeric: tabular-nums; }
+
 /* Baslangica 2 m'den yakin: belirgin yazi */
 #konumNot.baslangicta {
   font-size: 14px; font-weight: 600; color: var(--vurgu);
@@ -284,46 +268,6 @@ button:focus-visible { outline: 3px solid var(--vurgu); outline-offset: 2px; }
     <div id="routerListe" class="router-liste" hidden></div>
     <div id="gecisKutu" class="gecis-kutu" hidden></div>
     <div id="yonKutu" class="gecis-kutu" hidden></div>
-    <div id="rssiOlcum" class="rssi-olcum" hidden>
-      <button id="rssiBaslatBtn" type="button" class="ikincil">Ölçüm başlat (30 sn)</button>
-      <span id="rssiOlcumDurum">Sabit dur, başlat'a bas. Her router için sonuç aşağıya eklenir.</span>
-      <ol id="rssiSonuclar"></ol>
-      <div class="yurume-kayit">
-        <b>Yürüme kaydı</b>
-        <span id="yurumeDurum">Router'dan uzakta başla, Başlat'a bas, yanından yavaşça geçip öbür tarafa yürü. Yanından geçerken "Yanındayım"a bas.</span>
-        <div class="ayar">
-          Router
-          <select id="yurumeTaraf"><option value="">taraf?</option><option value="sag">sağımda</option><option value="sol">solumda</option></select>
-          yan mesafe
-          <select id="yurumeMesafe"><option value="">?</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>7</option><option>10</option></select> m
-        </div>
-        <div class="dugmeler">
-          <button id="yurumeBaslatBtn" type="button" class="ikincil">Başlat</button>
-          <button id="yurumeIsaretBtn" type="button" class="ikincil" disabled>Yanındayım</button>
-          <button id="yurumeBitirBtn" type="button" class="ikincil" disabled>Bitir</button>
-        </div>
-        <div id="yurumeKayitlar" class="yurume-kayit"></div>
-        <button id="yurumeHepsiKopyaBtn" type="button" class="ikincil" hidden>Tüm kayıtları kopyala</button>
-        <button id="yurumeSilBtn" type="button" class="ikincil dikkat" hidden>Tüm kayıtları sil</button>
-      </div>
-      <div class="yurume-kayit">
-        <b>Dönerek yön ölçümü</b>
-        <span id="yonOlcDurum">1) Mesafeyi seç. 2) Yüzünü router'a dön, "Router'a dönüğüm"e bas. 3) Başlat'a bas ve yerinde yavaşça dön: her 45°'de 3-4 sn dur, en az 1 tam tur. 4) Bitir.</span>
-        <div class="dugmeler">
-          <select id="yonOlcMesafe" aria-label="Router'a uzaklık">
-            <option value="1">1 m</option><option value="2">2 m</option><option value="3" selected>3 m</option><option value="5">5 m</option>
-          </select>
-          <button id="yonOlcGercekBtn" type="button" class="ikincil">Router'a dönüğüm</button>
-        </div>
-        <div class="dugmeler">
-          <button id="yonOlcBaslatBtn" type="button" class="ikincil" disabled>Başlat</button>
-          <button id="yonOlcBitirBtn" type="button" class="ikincil" disabled>Bitir</button>
-        </div>
-        <span id="yonOlcOzet" class="ozet"></span>
-        <div id="yonOlcKayitlar" class="yurume-kayit"></div>
-        <button id="yonOlcSilBtn" type="button" class="ikincil dikkat" hidden>Yön ölçümlerini sil</button>
-      </div>
-    </div>
     <div id="anomaliUyari" class="bilgi-kutu" hidden>
       <svg class="ikon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17h.01"/></svg>
       <span>Manyetik anomali: pusula güvenilmez, dönüşler jiroskopla izleniyor.<span id="anomaliDeger"></span></span>
@@ -636,70 +580,7 @@ function routerGuncelle(ort, son, rloc) {
   }
   const dbm = (n) => `${n < 0 ? "−" : ""}${Math.abs(n)} dBm`;
   $("routerRssi").textContent = `${dbm(ort)} (son ${dbm(son)})`;
-  $("rssiOlcum").hidden = false;
-  if (rssiOrnekler) rssiOrnekler.push(son);
   $("routerAdres").textContent = `Kısa adres 0x${rloc.toString(16).toUpperCase().padStart(4, "0")}`;
-}
-
-/* 23.11: 30 sn RSSI olcumu. Paket 0.5 sn'de bir gelir; her paketteki "son"
- * RSSI bir ornek. En guclu / ortanca / en zayif yazilir. Engeller sinyali
- * hep dusurur; gercek uzakliga en yakin olan en guclu degerlerdir. */
-const RSSI_OLCUM_SN = 30;
-let rssiOrnekler = null;   /* null = olcum yok */
-let rssiTarama = null;     /* olcum sirasinda: router kimligi -> RSSI listesi */
-let sonTaramaNo = null;    /* ayni taramayi iki kez saymamak icin */
-let rssiSayac = null;
-let rssiNo = 0;
-
-function rssiOlcumBaslat() {
-  rssiOrnekler = [];
-  rssiTarama = new Map();
-  let kalan = RSSI_OLCUM_SN;
-  $("rssiBaslatBtn").disabled = true;
-  $("rssiOlcumDurum").textContent = `Ölçülüyor… ${kalan} sn (kıpırdama)`;
-  rssiSayac = setInterval(() => {
-    kalan--;
-    if (kalan > 0) {
-      $("rssiOlcumDurum").textContent = `Ölçülüyor… ${kalan} sn (kıpırdama)`;
-      return;
-    }
-    rssiOlcumBitir();
-  }, 1000);
-}
-
-function rssiOlcumBitir() {
-  clearInterval(rssiSayac);
-  const bagli = rssiOrnekler, tarama = rssiTarama;
-  rssiOrnekler = null;
-  rssiTarama = null;
-  $("rssiBaslatBtn").disabled = false;
-
-  /* Satirlar: once taramada duyulan her router, sonra bagli olunanin sinyali */
-  const satirlar = [];
-  if (tarama) {
-    for (const [kimlik, o] of tarama) satirlar.push(`Router ${kimlik} (tarama): ${ozet(o)}`);
-  }
-  if (bagli && bagli.length) satirlar.push(`Bağlı olunan (ebeveyn): ${ozet(bagli)}`);
-  if (satirlar.length === 0) {
-    $("rssiOlcumDurum").textContent = "Veri gelmedi. Thingy bağlı mı? Tekrar dene.";
-    return;
-  }
-  const saat = new Date().toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" });
-  rssiNo++;
-  const li = document.createElement("li");
-  li.textContent = `${saat}\n` + satirlar.join("\n");
-  $("rssiSonuclar").appendChild(li);
-  $("rssiOlcumDurum").textContent = `${rssiNo}. ölçüm bitti. Mesafeyi not al, sonrakine geç.`;
-  /* Ekran kapansa bile kaybolmasin: konsola da yaz */
-  console.log("RSSI olcum", rssiNo, li.textContent);
-}
-
-/* Bir RSSI listesinin ozeti: en guclu, guclu %20 siniri, ortanca, en zayif */
-function ozet(o) {
-  const s = [...o].sort((a, b) => b - a);          /* guclu -> zayif */
-  const d = (n) => `${n < 0 ? "−" : ""}${Math.abs(n)}`;
-  return `en güçlü ${d(s[0])} · güçlü %20 ${d(s[Math.floor(s.length * 0.2)])}` +
-    ` · ortanca ${d(s[Math.floor(s.length / 2)])} · en zayıf ${d(s[s.length - 1])} dBm (${o.length} örnek)`;
 }
 
 /* 23.11: taramada duyulan router'lar (router karakteristigi). 24.11'de tani eklendi:
@@ -708,35 +589,6 @@ function ozet(o) {
  *   durum (bit 7 bagli, bit 6 son taramada, bit 0-5 kac sn once), duyulma (acilistan beri)
  * Sayaclar 255'ten sonra 0'a doner; farki (a - b) & 255 ile aliyoruz. */
 const ROUTER_BAGLI = 0x80;
-const ROUTER_YENI  = 0x40;
-
-/* Tani (son 30 sn): Thingy kac tarama bitirdi, kaci telefona ulasti,
- * her router kac taramada duyuldu. Sorun taramada mi telefona gonderimde mi? */
-const TANI_PENCERE_MS = 30000;
-let taniGecmis = [];   /* her paketten bir an: {t, no, basarisiz, duyulma: Map} */
-let taniAlinan = [];   /* telefona ulasan yeni taramalarin zamani */
-let sonAnlik = null;   /* en son gelen paketin sayaclari (yurume kaydi baslangici icin) */
-
-function taniHesapla(simdi) {
-  taniGecmis = taniGecmis.filter((a) => simdi - a.t <= TANI_PENCERE_MS);
-  taniAlinan = taniAlinan.filter((t) => simdi - t <= TANI_PENCERE_MS);
-  if (taniGecmis.length < 2) return null;
-  const eski = taniGecmis[0], yeni = taniGecmis[taniGecmis.length - 1];
-  const fark = (a, b) => (a - b) & 0xFF;
-  const biten = fark(yeni.no, eski.no);
-  if (biten === 0) return null;
-  const duyulma = new Map();
-  for (const [k, d] of yeni.duyulma) {
-    if (eski.duyulma.has(k)) duyulma.set(k, fark(d, eski.duyulma.get(k)));
-  }
-  return {
-    sn: Math.round((yeni.t - eski.t) / 1000),
-    biten,
-    ulasan: taniAlinan.filter((t) => t > eski.t).length,
-    basarisiz: fark(yeni.basarisiz, eski.basarisiz),
-    duyulma,
-  };
-}
 
 function routerlarGeldi(olay) {
   const dv = olay.target.value;
@@ -756,40 +608,10 @@ function routerlarGeldi(olay) {
     return;
   }
   if (dv.byteLength < 4) return;
-  const no = dv.getUint8(0);
   const adet = Math.min(dv.getUint8(1), Math.floor((dv.byteLength - 4) / 5));
-  const basarisiz = dv.getUint8(2);
   bleAralikMs = dv.getUint8(3);
-  const yeniTarama = no !== sonTaramaNo;
-  sonTaramaNo = no;
-
-  /* Tani icin bu anin sayaclari */
-  const simdi = performance.now();
-  const anlik = { t: simdi, no, basarisiz, duyulma: new Map() };
-  for (let i = 0; i < adet; i++) {
-    const b = 4 + i * 5;
-    anlik.duyulma.set(dv.getUint16(b, true).toString(16).toUpperCase().padStart(4, "0"), dv.getUint8(b + 4));
-  }
-  taniGecmis.push(anlik);
-  sonAnlik = anlik;
-  if (yurume && yeniTarama) yurume.ulasan++;
-  /* Kayit sirasinda ilk kez gorulen router: sayaci o andan itibaren say */
-  if (yurume) {
-    for (let i = 0; i < adet; i++) {
-      const b = 4 + i * 5;
-      const k = dv.getUint16(b, true).toString(16).toUpperCase().padStart(4, "0");
-      if (!yurume.taban.has(k)) {
-        const yeni = (dv.getUint8(b + 3) & ROUTER_YENI) !== 0;   /* bu taramada duyulduysa onu da say */
-        yurume.taban.set(k, { d: (dv.getUint8(b + 4) - (yeni ? 1 : 0)) & 0xFF, no: (no - (yeni ? 1 : 0)) & 0xFF });
-      }
-    }
-  }
-  if (yeniTarama) taniAlinan.push(simdi);
-  const tani = taniHesapla(simdi);
-
   const liste = $("routerListe");
   liste.hidden = false;
-  $("rssiOlcum").hidden = false;
   liste.replaceChildren();
 
   const baslik = document.createElement("div");
@@ -812,37 +634,11 @@ function routerlarGeldi(olay) {
     deger.textContent = `${rssi < 0 ? "−" : ""}${Math.abs(rssi)} dBm`;
     sag.appendChild(deger);
     if (yas >= 3) sag.append(` (${yas >= 63 ? "60+" : yas} sn önce)`);
-    if (tani && tani.duyulma.has(kimlik)) sag.append(` · ${tani.duyulma.get(kimlik)}/${tani.biten}`);
     satir.append(sol, sag);
     liste.appendChild(satir);
 
-    /* Olcum: sadece yeni taramada duyulanlar (ayni sonuc iki kez sayilmasin) */
-    if (rssiTarama && yeniTarama && (durum & ROUTER_YENI)) {
-      if (!rssiTarama.has(kimlik)) rssiTarama.set(kimlik, []);
-      rssiTarama.get(kimlik).push(rssi);
-    }
-    /* Donerek yon olcumu: yeni taramadaki deger + o anki (sabit) yon */
-    if (yonOlc && yeniTarama && (durum & ROUTER_YENI)) {
-      const y = yonSabit();
-      if (y !== null) yonOlc.ornek.push({ kimlik, yon: y, rssi });
-      else yonOlc.atlanan++;
-    }
-    /* Yurume kaydi: yine sadece yeni taramadaki degerler, zamaniyla */
-    if (yurume && yeniTarama && (durum & ROUTER_YENI)) {
-      if (!yurume.routerlar.has(kimlik)) yurume.routerlar.set(kimlik, []);
-      yurume.routerlar.get(kimlik).push({ t: yurumeSaniye(), rssi });
-    }
   }
 
-  /* Tani satiri: X/Y = router son 30 sn'de biten Y taramanin X'inde duyuldu */
-  const t = document.createElement("div");
-  t.className = "tani";
-  t.textContent = tani
-    ? `Tarama (son ${tani.sn} sn): Thingy ${tani.biten} tarama bitirdi · telefona ${tani.ulasan} ulaştı` +
-      (tani.basarisiz ? ` · ${tani.basarisiz} başarısız` : "")
-    : "Tarama sağlığı hesaplanıyor…";
-  t.textContent += ` · Bluetooth aralığı ${bleAralikMs ? (bleAralikMs >= 255 ? "255+" : bleAralikMs) + " ms" : "bilinmiyor"}`;
-  liste.appendChild(t);
 }
 
 /* 25.11: router'in hizasindan gecis olayi (router_gecis.c).
@@ -873,11 +669,6 @@ function gecisGeldi(dv) {
     hata: dv.getUint8(11) / 10,
     saat: new Date(Date.now() - dv.getUint8(7) * 100).toLocaleTimeString("tr-TR"),
   };
-  /* Yurume kaydi suruyorsa olayi kaydin zamanina yerlestir */
-  if (yurume) {
-    yurume.gecisler.push({ t: Math.max(0, yurumeSaniye() - o.gecikme), kimlik: o.kimlik, tur: o.tur, dusus: o.dusus,
-      donus: o.donus, duzeltme: o.duzeltme, hata: o.hata });
-  }
   gecisler.unshift(o);
   gecisler.length = Math.min(gecisler.length, GECIS_GOSTER);
   gecisCiz();
@@ -922,288 +713,13 @@ function gecisCiz() {
   }
 }
 
-/* 24.11: yurume kaydi. Router'in yanindan yururken her taramadaki sinyali
- * zamaniyla kaydeder, sonunda grafik cizer. "Yanindayim" ile router'in
- * yanindan gecilen an isaretlenir: sinyalin tepesi o ana denk geliyor mu? */
-let yurume = null;          /* null = kayit yok */
-
-/* 24.11: biten kayitlar saklanir (telefonda, sayfa kapansa da kalir).
- * En yeni basta, en fazla YURUME_EN_FAZLA kayit. Saklarken Map -> dizi. */
-const YURUME_ANAHTAR = "yurume_kayitlari_v1";
-const YURUME_EN_FAZLA = 20;
-let yurumeKayitlari = oku(YURUME_ANAHTAR, []);   /* [{no, saat, sure, routerlar: [[kimlik, [{t, rssi}]]], isaretler}] */
-
-function yurumeSaniye() {
-  return (performance.now() - yurume.t0) / 1000;
-}
-
-function yurumeBaslat() {
-  /* basAnlik: kayit basindaki sayaclar; bitiste farkla tarama sagligi hesaplanir */
-  yurume = { t0: performance.now(), routerlar: new Map(), isaretler: [], basAnlik: sonAnlik, ulasan: 0, taban: new Map(), gecisler: [],
-    iz: [], taraf: $("yurumeTaraf").value, mesafe: $("yurumeMesafe").value };   /* 14.12: iz = [{t, yon, adim}] */
-  /* Basta duyulan router'larin sayaclari: taban */
-  if (sonAnlik) for (const [r, d] of sonAnlik.duyulma) yurume.taban.set(r, { d, no: sonAnlik.no });
-  $("yurumeBaslatBtn").disabled = true;
-  $("yurumeIsaretBtn").disabled = false;
-  $("yurumeBitirBtn").disabled = false;
-  $("yurumeDurum").textContent = "Kaydediliyor… Yavaş yürü (1 m ≈ 3 sn). Router'ın yanından geçerken Yanındayım'a bas.";
-}
-
-function yurumeIsaret() {
-  if (!yurume) return;
-  yurume.isaretler.push(yurumeSaniye());
-  $("yurumeDurum").textContent = `İşaret konuldu (${yurumeSaniye().toFixed(1)} sn). Yürümeye devam et, sonra Bitir.`;
-}
-
-function yurumeBitir() {
-  if (!yurume) return;
-  const k = yurume;
-  yurume = null;
-  $("yurumeBaslatBtn").disabled = false;
-  $("yurumeIsaretBtn").disabled = true;
-  $("yurumeBitirBtn").disabled = true;
-  if (k.routerlar.size === 0) {
-    $("yurumeDurum").textContent = "Hiç tarama sonucu gelmedi. Thingy bağlı mı? Tekrar dene.";
-    return;
-  }
-  const sonNo = yurumeKayitlari.length ? yurumeKayitlari[0].no : 0;
-  const kayit = {
-    no: sonNo + 1,
-    saat: new Date().toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" }),
-    sure: (performance.now() - k.t0) / 1000,
-    routerlar: [...k.routerlar],
-    isaretler: k.isaretler,
-    gecisler: k.gecisler,
-    tani: yurumeTani(k),
-    iz: k.iz, taraf: k.taraf, mesafe: k.mesafe,
-  };
-  yurumeKayitlari.unshift(kayit);                       /* en yeni basa */
-  yurumeKayitlari = yurumeKayitlari.slice(0, YURUME_EN_FAZLA);
-  yaz(YURUME_ANAHTAR, yurumeKayitlari);
-  $("yurumeDurum").textContent = `${kayit.no}. kayıt bitti (${kayit.sure.toFixed(0)} sn). Kayıtlar aşağıda saklanıyor.`;
-  console.log("Yurume kaydi", yurumeMetin(kayit));
-  yurumeListele();
-}
-
-/* Saklanan butun kayitlari ciz: her biri baslik + grafik + ozet + kopyala */
-function yurumeListele() {
-  const kutu = $("yurumeKayitlar");
-  kutu.replaceChildren();
-  $("yurumeSilBtn").hidden = yurumeKayitlari.length === 0;
-  $("yurumeHepsiKopyaBtn").hidden = yurumeKayitlari.length === 0;
-  if (yurumeKayitlari.length) $("rssiOlcum").hidden = false;   /* Thingy bagli olmasa da eski kayitlar gorunsun */
-  for (const k of yurumeKayitlari) {
-    const div = document.createElement("div");
-    div.className = "kayit";
-
-    const baslik = document.createElement("div");
-    baslik.className = "kayit-baslik";
-    const ad = document.createElement("span");
-    ad.textContent = `${k.no}. kayıt · ${k.saat} · ${k.sure.toFixed(0)} sn` +
-      (k.taraf ? ` · router ${k.taraf === "sag" ? "sağda" : "solda"}` : "") + (k.mesafe ? ` · ${k.mesafe} m yandan` : "");
-    const kopya = document.createElement("button");
-    kopya.type = "button";
-    kopya.className = "ikincil";
-    kopya.textContent = "Kopyala";
-    kopya.addEventListener("click", () => yurumeKopyala(k, kopya));
-    baslik.append(ad, kopya);
-
-    const ozet = document.createElement("span");
-    ozet.className = "ozet";
-    ozet.textContent = yurumeOzet(k);
-
-    div.append(baslik, yurumeCiz(k), ozet);
-    kutu.appendChild(div);
-  }
-}
-
-/* Kaydin tarama sagligi: baslangic ve bitis sayaclari arasindaki fark.
- * Kayit basladiginda hic paket gelmemisse hesaplanamaz (null). */
-function yurumeTani(k) {
-  const bas = k.basAnlik, son = sonAnlik;
-  if (!bas || !son || son === bas) return null;
-  const fark = (a, b) => (a - b) & 0xFF;
-  /* Her router: tabanindan bu yana kac taramanin kacinda duyuldu */
-  const duyulma = [];
-  for (const [r, d] of son.duyulma) {
-    const t = k.taban.get(r);
-    if (t) duyulma.push([r, fark(d, t.d), fark(son.no, t.no)]);
-  }
-  return {
-    biten: fark(son.no, bas.no),
-    ulasan: k.ulasan,
-    basarisiz: fark(son.basarisiz, bas.basarisiz),
-    duyulma,
-  };
-}
-
-/* Ozet: her router icin en guclu an ve isarete uzakligi */
-function yurumeOzet(k) {
-  const satirlar = [];
-  for (const [kimlik, o] of k.routerlar) {
-    const tepe = o.reduce((a, b) => (b.rssi > a.rssi ? b : a));
-    let s = `Router ${kimlik}: en güçlü ${tepe.rssi} dBm, ${tepe.t.toFixed(1)}. sn (${o.length} örnek)`;
-    if (k.isaretler.length) {
-      const fark = tepe.t - k.isaretler[0];
-      s += ` · işarete göre ${fark >= 0 ? "+" : ""}${fark.toFixed(1)} sn`;
-    }
-    satirlar.push(s);
-  }
-  if (k.isaretler.length) satirlar.push(`Yanındayım işareti: ${k.isaretler.map((t) => t.toFixed(1)).join(", ")}. sn`);
-  for (const g of k.gecisler || []) {
-    let s = g.tur === 4
-      ? `YAKINLIK: Router ${g.kimlik} ${g.t.toFixed(1)}. sn, konum ${g.dusus} m'ye çekildi (önceki ${(g.hata ?? 0).toFixed(1)} m)`
-      : g.tur === 1
-      ? `ALGILANAN GEÇİŞ: Router ${g.kimlik} ${g.t.toFixed(1)}. sn, ${g.dusus} dB, dönüş ${g.donus}°` + duzeltmeMetni(g)
-      : `Sayılmayan basamak: Router ${g.kimlik} ${g.t.toFixed(1)}. sn, ${g.dusus} dB, ${g.tur === 2 ? `döndün ${g.donus}°` : "yürümüyordun"}`;
-    if (k.isaretler.length) {
-      /* En yakin isarete gore fark */
-      const en = k.isaretler.reduce((a, b) => (Math.abs(b - g.t) < Math.abs(a - g.t) ? b : a));
-      const f = g.t - en;
-      s += ` · işarete göre ${f >= 0 ? "+" : ""}${f.toFixed(1)} sn`;
-    }
-    satirlar.push(s);
-  }
-  if (k.tani && k.tani.biten) {
-    const d = k.tani.duyulma.map(([r, n, top]) => `${r} ${n}/${top}`).join(", ");
-    satirlar.push(`Tarama: Thingy ${k.tani.biten} bitirdi · telefona ${k.tani.ulasan} ulaştı` +
-      (k.tani.basarisiz ? ` · ${k.tani.basarisiz} başarısız` : "") + (d ? ` · duyulma: ${d}` : ""));
-  }
-  return satirlar.join("\n");
-}
-
-function yurumeHepsiniSil() {
-  if (!yurumeKayitlari.length) return;
-  /* Tarayici penceresi acmadan iki adimli onay: ilk basista dugme degisir */
-  const d = $("yurumeSilBtn");
-  if (d.dataset.onay !== "1") {
-    d.dataset.onay = "1";
-    d.textContent = "Emin misin? Tekrar bas";
-    setTimeout(() => { d.dataset.onay = ""; d.textContent = "Tüm kayıtları sil"; }, 4000);
-    return;
-  }
-  d.dataset.onay = "";
-  d.textContent = "Tüm kayıtları sil";
-  yurumeKayitlari = [];
-  yaz(YURUME_ANAHTAR, yurumeKayitlari);
-  yurumeListele();
-  $("yurumeDurum").textContent = "Kayıtlar silindi.";
-}
-
-/* Grafik: yatay zaman (sn), dikey dBm (-95 ... -25). Her router bir renk,
- * isaretler kesikli dikey cizgi. SVG ile cizilir (kutuphane yok). */
-const YURUME_RENK = ["var(--vurgu)", "var(--uyari)", "var(--diger)", "var(--basari)"];
-
-function yurumeCiz(k) {
-  const G = 340, Y = 200, sol = 34, alt = 22, ust = 8, sag = 8;
-  const enAz = -95, enCok = -25;
-  const sure = Math.max(k.sure, 1);
-  /* Kimlige gore sirala: ayni router her kayitta ayni renkte cizilsin */
-  const routerlar = new Map([...k.routerlar].sort((a, b) => a[0].localeCompare(b[0])));
-  const x = (t) => sol + (t / sure) * (G - sol - sag);
-  const y = (d) => ust + ((enCok - Math.max(enAz, Math.min(enCok, d))) / (enCok - enAz)) * (Y - ust - alt);
-  const NS = "http://www.w3.org/2000/svg";
-  const svg = document.createElementNS(NS, "svg");
-  svg.setAttribute("viewBox", `0 0 ${G} ${Y}`);
-  const ekle = (ad, ozellik, yazi) => {
-    const e = document.createElementNS(NS, ad);
-    for (const [a, v] of Object.entries(ozellik)) e.setAttribute(a, v);
-    if (yazi !== undefined) e.textContent = yazi;
-    svg.appendChild(e);
-    return e;
-  };
-  /* Yatay cizgiler ve dBm etiketleri */
-  for (let d = -90; d <= -30; d += 20) {
-    ekle("line", { x1: sol, x2: G - sag, y1: y(d), y2: y(d), stroke: "var(--cizgi)", "stroke-width": 1 });
-    ekle("text", { x: sol - 4, y: y(d) + 4, "text-anchor": "end", "font-size": 10, fill: "var(--soluk)" }, d);
-  }
-  /* Zaman etiketleri */
-  const adim = sure > 60 ? 20 : sure > 30 ? 10 : 5;
-  for (let t = 0; t <= sure; t += adim) {
-    ekle("text", { x: x(t), y: Y - 6, "text-anchor": "middle", "font-size": 10, fill: "var(--soluk)" }, `${t}s`);
-  }
-  /* Isaretler */
-  for (const t of k.isaretler) {
-    ekle("line", { x1: x(t), x2: x(t), y1: ust, y2: Y - alt, stroke: "var(--yazi)", "stroke-width": 1.5, "stroke-dasharray": "4 3" });
-  }
-  /* Algilanan gecisler: duz cizgi (gecis yesil, sayilmayan gri) + ust etiket */
-  for (const g of k.gecisler || []) {
-    const renk = g.tur === 1 ? "var(--basari)" : g.tur === 4 ? "var(--vurgu)" : "var(--soluk)";
-    ekle("line", { x1: x(g.t), x2: x(g.t), y1: ust, y2: Y - alt, stroke: renk, "stroke-width": 2.5, opacity: 0.8 });
-    ekle("text", { x: x(g.t) + 3, y: Y - alt - 4, "font-size": 10, fill: renk, "font-weight": 600 }, g.tur === 1 ? "geçiş" : g.tur === 4 ? "yakın" : "dönme");
-  }
-  /* Router cizgileri + noktalar */
-  let i = 0;
-  for (const [kimlik, o] of routerlar) {
-    const renk = YURUME_RENK[i % YURUME_RENK.length];
-    ekle("polyline", { points: o.map((p) => `${x(p.t)},${y(p.rssi)}`).join(" "), fill: "none", stroke: renk, "stroke-width": 2 });
-    for (const p of o) ekle("circle", { cx: x(p.t), cy: y(p.rssi), r: 2.5, fill: renk });
-    ekle("text", { x: sol + 6, y: ust + 12 + i * 13, "font-size": 11, fill: renk, "font-weight": 600 }, `Router ${kimlik}`);
-    i++;
-  }
-  return svg;
-}
-
-/* Kopyalanacak duz metin: her satir "router,saniye,dBm" */
-function yurumeMetin(k) {
-  const s = ["router,saniye,dbm"];
-  if (k.taraf || k.mesafe) s.push(`AYAR,taraf=${k.taraf || "?"},mesafe=${k.mesafe || "?"}`);
-  for (const p of k.iz || []) s.push(`IZ,${p.t.toFixed(1)},yon=${Math.round(p.yon)},adim=${p.adim ?? ""}`);
-  for (const [kimlik, o] of k.routerlar) for (const p of o) s.push(`${kimlik},${p.t.toFixed(1)},${p.rssi}`);
-  for (const t of k.isaretler) s.push(`ISARET,${t.toFixed(1)},`);
-  for (const g of k.gecisler || []) s.push(`GECIS,${g.t.toFixed(1)},${g.kimlik},tur=${g.tur},dusus=${g.dusus},donus=${g.donus},duzeltme=${g.duzeltme ?? ""},hata=${g.hata ?? ""}`);
-  if (k.tani) s.push(`TANI,biten=${k.tani.biten},ulasan=${k.tani.ulasan},basarisiz=${k.tani.basarisiz},` +
-    k.tani.duyulma.map(([r, n, top]) => `${r}=${n}/${top}`).join(","));
-  return s.join("\n");
-}
-
-async function yurumeKopyala(k, dugme) {
-  try {
-    await navigator.clipboard.writeText(`Kayit ${k.no} (${k.saat})\n` + yurumeMetin(k));
-    dugme.textContent = "Kopyalandı";
-  } catch {
-    dugme.textContent = "Olmadı";
-  }
-  setTimeout(() => { dugme.textContent = "Kopyala"; }, 2000);
-}
-
-/* 15.12: butun yurume kayitlarini tek seferde kopyala (eskiden yeniye) */
-async function yurumeHepsiniKopyala() {
-  const d = $("yurumeHepsiKopyaBtn");
-  const metin = [...yurumeKayitlari].reverse()
-    .map((k) => `Kayit ${k.no} (${k.saat})\n` + yurumeMetin(k)).join("\n\n");
-  try {
-    await navigator.clipboard.writeText(metin);
-    d.textContent = `Kopyalandı (${yurumeKayitlari.length} kayıt)`;
-  } catch {
-    d.textContent = "Olmadı";
-  }
-  setTimeout(() => { d.textContent = "Tüm kayıtları kopyala"; }, 2500);
-}
-
-/* ---------- 01.12: Donerek yon olcumu ----------
- * Thingy belde, vucut router'i kapatinca sinyal 12-15 dB dusuyor. Kisi
- * yerinde donerken hangi yone bakarken sinyal en gucluyse router o yondedir
- * (Thingy sag caprazda oldugu icin sabit bir kayma beklenir; olcumlerden
- * bulunacak). Yon, Thingy'nin gonderdigi yuruyus yonu (jiroskop + pusula).
- * Thingy yonu yumusattigi icin donerken gecikir: yon son 1.5 sn'de 10
- * dereceden fazla degistiyse o olcum atlanir (her 45 derecede durmak bu yuzden). */
-const YON_ANAHTAR = "yon_olcumleri_v1";
-const YON_DILIM = 45;                 /* 8 dilim x 45 derece (her 45 derecede durulacak) */
-let yonGecmis = [];                   /* [{t, yon}] son 3 sn */
-let yonOlc = null;                    /* suren olcum */
-let sonAdimSayisi = null;             /* 14.12: yurume kaydina adim yazmak icin */
-let yonGercek = null;                 /* "Router'a donugum" ile alinan yon */
-let yonOlcumleri = oku(YON_ANAHTAR, []);
-
 function aciFark(a, b) { return ((a - b + 540) % 360) - 180; }   /* -180..180 */
 
+/* Yon her geldiginde router yonleri kutusundaki "su an saginda/solunda" guncellensin */
+let sonYon = null;   /* Thingy'nin son gonderdigi yuruyus yonu (derece) */
 function yonKaydet(y) {
-  const t = performance.now();
-  yonGecmis.push({ t, yon: y });
-  if (yurume) yurume.iz.push({ t: yurumeSaniye(), yon: y, adim: sonAdimSayisi });
-  yonGecmis = yonGecmis.filter((a) => t - a.t <= 3000);
-  yonKutuCiz();   /* "su an saginda/solunda" kismi donunce guncellensin */
+  sonYon = y;
+  yonKutuCiz();
 }
 
 /* ---------- 01.12: Thingy'nin buldugu router yonleri (router_yon.c) ----------
@@ -1215,6 +731,7 @@ let yonSilindiT = null;            /* Thingy olcumleri en son ne zaman sildi */
 
 /* 15.12: Thingy'nin yonlerden buldugu konum (yon_konum.c)
  * Paket: 0 'K', 1 sayac, 2 adet (0 gecersiz, 1 cizgi, 2 kesisim), 3 bos,
+ *        (3: 21.12'den beri 1 = konuma uygulandi)
  *        4-5 x dm, 6-7 y dm (int16; dogu / kuzey), 8-9 fark dm */
 let yonKonum = null;
 let sonKonumSayac = null;
@@ -1222,7 +739,7 @@ function yonKonumGeldi(dv) {
   const sayac = dv.getUint8(1);
   if (sayac === sonKonumSayac) return;
   sonKonumSayac = sayac;
-  yonKonum = { adet: dv.getUint8(2), x: dv.getInt16(4, true) / 10, y: dv.getInt16(6, true) / 10,
+  yonKonum = { adet: dv.getUint8(2), duzeltildi: dv.getUint8(3) === 1, x: dv.getInt16(4, true) / 10, y: dv.getInt16(6, true) / 10,
                fark: dv.getUint16(8, true) / 10, t: performance.now() };
   yonKutuCiz();
 }
@@ -1273,7 +790,7 @@ function yonKutuCiz() {
   b.textContent = "Router yönleri (durup etrafa bakınca bulunur)";
   kutu.appendChild(b);
   const simdi = performance.now();
-  const ben = yonGecmis.length ? yonGecmis[yonGecmis.length - 1].yon : null;
+  const ben = sonYon;
   for (const [kimlik, y] of routerYonleri) {
     const s = document.createElement("div");
     const sn = Math.round((simdi - y.t) / 1000);
@@ -1301,7 +818,8 @@ function yonKutuCiz() {
       s.className = "gecis-oldu";
       s.textContent = `YÖNLERDEN KONUM (${yonKonum.adet === 2 ? "2 router kesişimi" : "1 router çizgisi"}): ` +
         `başlangıca uzaklık ${m(Math.hypot(yonKonum.x, yonKonum.y))} m · ` +
-        `adım sayacının konumundan farkı ${m(yonKonum.fark)} m · ${sn} sn önce (sadece gösterim, konum değişmedi)`;
+        (yonKonum.duzeltildi ? `KONUM DÜZELTİLDİ: ${m(yonKonum.fark)} m` : `adım sayacıyla farkı ${m(yonKonum.fark)} m (düzeltilmedi)`) +
+        ` · ${sn} sn önce`;
     }
     kutu.appendChild(s);
   }
@@ -1311,218 +829,6 @@ function yonKutuCiz() {
     s.textContent = `Ölçümler silindi (yer değiştirdin): ${Math.round((simdiT - yonSilindiT) / 1000)} sn önce`;
     kutu.appendChild(s);
   }
-}
-
-/* Son 1.5 sn'de yon sabitse (en fazla 10 derece oynama) son yonu verir, degilse null */
-function yonSabit() {
-  const t = performance.now();
-  const son = yonGecmis.filter((a) => t - a.t <= 1500);
-  if (son.length < 2) return null;
-  const ref = son[son.length - 1].yon;
-  return son.every((a) => Math.abs(aciFark(a.yon, ref)) <= 10) ? ref : null;
-}
-
-function yonGercekAl() {
-  if (!yonGecmis.length) { $("yonOlcDurum").textContent = "Yön bilgisi yok: Thingy bağlı mı?"; return; }
-  yonGercek = yonGecmis[yonGecmis.length - 1].yon;
-  $("yonOlcBaslatBtn").disabled = false;
-  $("yonOlcDurum").textContent = `Router'ın gerçek yönü: ${yonGercek}°. Şimdi Başlat'a bas ve yavaşça dön (her 45°'de 3-4 sn dur).`;
-}
-
-function yonOlcBaslat() {
-  yonOlc = { ornek: [], atlanan: 0, mesafe: Number($("yonOlcMesafe").value), gercek: yonGercek, t0: performance.now() };
-  $("yonOlcBaslatBtn").disabled = true;
-  $("yonOlcGercekBtn").disabled = true;
-  $("yonOlcBitirBtn").disabled = false;
-  $("yonOlcDurum").textContent = "Ölçülüyor… Yavaşça dön, her 45°'de 3-4 sn dur. En az 1 tam tur, sonra Bitir.";
-}
-
-/*
- * Bir router'in orneklerinden en guclu yon tahmini.
- * Model: rssi = a + c*cos(yon) + s*sin(yon)  (en kucuk kareler; tepe yonu = atan2(s, c)).
- * Vucut golgesi kabaca boyle bir egri cizer. Butun olcumleri kullanir; dilim
- * ortalamalari sadece grafik ve "tam tur donuldu mu" kontrolu icin.
- */
-function yonTahmin(ornek) {
-  const n0 = 360 / YON_DILIM;
-  const top = new Array(n0).fill(0), say = new Array(n0).fill(0);
-  let S = [[0, 0, 0], [0, 0, 0], [0, 0, 0]], B = [0, 0, 0];
-  for (const o of ornek) {
-    const d = ((o.yon % 360) + 360) % 360;
-    const i = Math.floor(d / YON_DILIM);
-    top[i] += o.rssi; say[i]++;
-    const r = d * Math.PI / 180, v = [1, Math.cos(r), Math.sin(r)];
-    for (let a = 0; a < 3; a++) { B[a] += v[a] * o.rssi; for (let b = 0; b < 3; b++) S[a][b] += v[a] * v[b]; }
-  }
-  const ort = top.map((s, i) => (say[i] ? s / say[i] : null));
-  const dolu = say.filter((s) => s > 0).length;
-  if (dolu < 3) return null;
-  /* 3x3 denklem: Cramer */
-  const det = (m) => m[0][0] * (m[1][1] * m[2][2] - m[1][2] * m[2][1]) - m[0][1] * (m[1][0] * m[2][2] - m[1][2] * m[2][0]) + m[0][2] * (m[1][0] * m[2][1] - m[1][1] * m[2][0]);
-  const D = det(S);
-  if (Math.abs(D) < 1e-9) return null;
-  const coz = [0, 1, 2].map((k) => det(S.map((sat, a) => sat.map((x, b) => (b === k ? B[a] : x)))) / D);
-  const yon = Math.round(((Math.atan2(coz[2], coz[1]) * 180 / Math.PI) + 360) % 360);
-  const degerler = ort.filter((v) => v !== null);
-  return {
-    yon, ort, say, dolu,
-    fark_db: Math.round(Math.max(...degerler) - Math.min(...degerler)),
-    genlik_db: Math.round(2 * Math.hypot(coz[1], coz[2])),   /* modelin tepe-dip farki */
-  };
-}
-
-function yonOlcBitir() {
-  const k = yonOlc;
-  yonOlc = null;
-  $("yonOlcBaslatBtn").disabled = false;
-  $("yonOlcGercekBtn").disabled = false;
-  $("yonOlcBitirBtn").disabled = true;
-  if (!k || !k.ornek.length) { $("yonOlcDurum").textContent = "Ölçüm alınamadı (yön ya da tarama gelmedi)."; return; }
-  const routerlar = {};
-  for (const o of k.ornek) (routerlar[o.kimlik] ||= []).push({ yon: o.yon, rssi: o.rssi });
-  const kayit = {
-    no: (yonOlcumleri[0]?.no || 0) + 1,
-    saat: new Date().toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" }),
-    mesafe: k.mesafe, gercek: k.gercek, atlanan: k.atlanan,
-    sure: Math.round((performance.now() - k.t0) / 1000),
-    routerlar,
-  };
-  yonOlcumleri.unshift(kayit);
-  yonOlcumleri = yonOlcumleri.slice(0, 40);
-  yaz(YON_ANAHTAR, yonOlcumleri);
-  $("yonOlcDurum").textContent = `${kayit.no}. yön ölçümü kaydedildi. Başka mesafe için tekrar "Router'a dönüğüm".`;
-  yonOlcListele();
-}
-
-/* En cok ornekli router (olculen router) */
-function anaRouter(k) {
-  return Object.keys(k.routerlar).sort((a, b) => k.routerlar[b].length - k.routerlar[a].length)[0];
-}
-
-function yonOlcListele() {
-  const kutu = $("yonOlcKayitlar");
-  kutu.replaceChildren();
-  $("yonOlcSilBtn").hidden = yonOlcumleri.length === 0;
-  if (yonOlcumleri.length) $("rssiOlcum").hidden = false;
-
-  /* Toplu ozet: olculen router icin tahmin - gercek farki, mesafeye gore */
-  const satir = [];
-  const farklar = [];
-  for (const k of yonOlcumleri) {
-    const r = anaRouter(k);
-    const t = r && yonTahmin(k.routerlar[r]);
-    if (!t || k.gercek === null) continue;
-    farklar.push({ mesafe: k.mesafe, fark: aciFark(t.yon, k.gercek) });
-  }
-  if (farklar.length) {
-    const ort = (a) => a.reduce((s, v) => s + v, 0) / a.length;
-    const hepsi = farklar.map((f) => f.fark);
-    const o = ort(hepsi);
-    const sapma = Math.sqrt(ort(hepsi.map((f) => (f - o) ** 2)));
-    satir.push(`Toplam ${farklar.length} ölçüm: tahmin − gerçek ortalama ${o >= 0 ? "+" : ""}${o.toFixed(0)}°, oynama ±${sapma.toFixed(0)}°`);
-    for (const m of [1, 2, 3, 5]) {
-      const f = farklar.filter((x) => x.mesafe === m).map((x) => x.fark);
-      if (f.length) satir.push(`  ${m} m: ${f.map((v) => (v >= 0 ? "+" : "") + v + "°").join(", ")}`);
-    }
-    satir.push("(Ortalama fark, Thingy'nin belde sağ çaprazda durmasından gelen sabit kayma. Oynama küçükse yön bulma işe yarıyor.)");
-  }
-  $("yonOlcOzet").textContent = satir.join("\n");
-
-  for (const k of yonOlcumleri) {
-    const div = document.createElement("div");
-    div.className = "kayit";
-    const baslik = document.createElement("div");
-    baslik.className = "kayit-baslik";
-    const ad = document.createElement("span");
-    ad.textContent = `${k.no}. yön ölçümü · ${k.saat} · ${k.mesafe} m · ${k.sure} sn`;
-    const kopya = document.createElement("button");
-    kopya.type = "button";
-    kopya.className = "ikincil";
-    kopya.textContent = "Kopyala";
-    kopya.addEventListener("click", async () => {
-      const s = [`Yon olcumu ${k.no} mesafe=${k.mesafe} gercek=${k.gercek} atlanan=${k.atlanan}`, "router,yon,dbm"];
-      for (const [r, o] of Object.entries(k.routerlar)) for (const p of o) s.push(`${r},${p.yon},${p.rssi}`);
-      try { await navigator.clipboard.writeText(s.join("\n")); kopya.textContent = "Kopyalandı"; }
-      catch { kopya.textContent = "Olmadı"; }
-      setTimeout(() => { kopya.textContent = "Kopyala"; }, 2000);
-    });
-    baslik.append(ad, kopya);
-
-    const ozet = document.createElement("span");
-    ozet.className = "ozet";
-    const yazi = [`Router'ın gerçek yönü: ${k.gercek}°`];
-    for (const [r, o] of Object.entries(k.routerlar)) {
-      const t = yonTahmin(o);
-      if (!t) continue;
-      const f = aciFark(t.yon, k.gercek);
-      yazi.push(`Router ${r}: en güçlü yön ${t.yon}° (gerçeğe göre ${f >= 0 ? "+" : ""}${f}°), ` +
-        `en güçlü–en zayıf ${t.fark_db} dB, ${o.length} örnek, ${t.dolu}/8 yön dolu` +
-        (t.dolu < 7 ? " · TAM TUR DÖNÜLMEMİŞ" : ""));
-    }
-    if (k.atlanan) yazi.push(`Dönerken atlanan ölçüm: ${k.atlanan} (yön sabit değildi)`);
-    ozet.textContent = yazi.join("\n");
-
-    const r = anaRouter(k);
-    div.append(baslik, yonCiz(k, r), ozet);
-    kutu.appendChild(div);
-  }
-}
-
-/* Grafik: yatay yon (0-360), dikey dBm; olculen router'in dilim ortalamalari,
- * gercek yon (kesikli) ve tahmin (duz) cizgisi */
-function yonCiz(k, r) {
-  const G = 340, Y = 170, sol = 34, alt = 22, ust = 8, sag = 8;
-  const NS = "http://www.w3.org/2000/svg";
-  const svg = document.createElementNS(NS, "svg");
-  svg.setAttribute("viewBox", `0 0 ${G} ${Y}`);
-  const ekle = (ad, oz, yazi) => {
-    const e = document.createElementNS(NS, ad);
-    for (const [a, v] of Object.entries(oz)) e.setAttribute(a, v);
-    if (yazi !== undefined) e.textContent = yazi;
-    svg.appendChild(e);
-    return e;
-  };
-  const o = r ? k.routerlar[r] : [];
-  const vals = o.map((p) => p.rssi);
-  const enCok = vals.length ? Math.max(...vals) + 3 : -30, enAz = vals.length ? Math.min(...vals) - 3 : -90;
-  const x = (d) => sol + (d / 360) * (G - sol - sag);
-  const y = (v) => ust + ((enCok - v) / (enCok - enAz || 1)) * (Y - ust - alt);
-  for (let d = 0; d <= 360; d += 90) ekle("text", { x: x(d), y: Y - 6, "text-anchor": "middle", "font-size": 10, fill: "var(--soluk)" }, `${d}°`);
-  for (const v of [Math.round(enCok), Math.round((enCok + enAz) / 2), Math.round(enAz)]) {
-    ekle("line", { x1: sol, x2: G - sag, y1: y(v), y2: y(v), stroke: "var(--cizgi)", "stroke-width": 1 });
-    ekle("text", { x: sol - 4, y: y(v) + 4, "text-anchor": "end", "font-size": 10, fill: "var(--soluk)" }, v);
-  }
-  /* Tek tek olcumler (soluk nokta) */
-  for (const p of o) ekle("circle", { cx: x(((p.yon % 360) + 360) % 360), cy: y(p.rssi), r: 2, fill: "var(--soluk)", opacity: 0.6 });
-  const t = r && yonTahmin(o);
-  if (t) {
-    /* Dilim ortalamalari */
-    const nok = t.ort.map((v, i) => (v === null ? null : `${x((i + 0.5) * YON_DILIM)},${y(v)}`)).filter(Boolean);
-    ekle("polyline", { points: nok.join(" "), fill: "none", stroke: "var(--vurgu)", "stroke-width": 2 });
-    ekle("line", { x1: x(t.yon), x2: x(t.yon), y1: ust, y2: Y - alt, stroke: "var(--basari)", "stroke-width": 2.5 });
-    ekle("text", { x: x(t.yon) + 3, y: ust + 10, "font-size": 10, fill: "var(--basari)", "font-weight": 600 }, "tahmin");
-  }
-  if (k.gercek !== null) {
-    ekle("line", { x1: x(k.gercek), x2: x(k.gercek), y1: ust, y2: Y - alt, stroke: "var(--yazi)", "stroke-width": 1.5, "stroke-dasharray": "4 3" });
-    ekle("text", { x: x(k.gercek) + 3, y: ust + 22, "font-size": 10, fill: "var(--yazi)" }, "gerçek");
-  }
-  ekle("text", { x: sol + 4, y: Y - alt - 4, "font-size": 10, fill: "var(--vurgu)", "font-weight": 600 }, r ? `Router ${r}` : "");
-  return svg;
-}
-
-function yonOlcSil() {
-  const d = $("yonOlcSilBtn");
-  if (d.dataset.onay !== "1") {
-    d.dataset.onay = "1";
-    d.textContent = "Emin misin? Tekrar bas";
-    setTimeout(() => { d.dataset.onay = ""; d.textContent = "Yön ölçümlerini sil"; }, 4000);
-    return;
-  }
-  d.dataset.onay = "";
-  d.textContent = "Yön ölçümlerini sil";
-  yonOlcumleri = [];
-  yaz(YON_ANAHTAR, yonOlcumleri);
-  yonOlcListele();
 }
 
 const KAT_JIRO_VAR   = 0x10;
@@ -1554,7 +860,6 @@ function canliGuncelle(d) {
   $("guvenDolu").style.width = d.guven + "%";
   $("guvenYazi").textContent = "%" + d.guven;
   $("adim").textContent    = sayiYaz(d.adim);
-  sonAdimSayisi = d.adim;
   $("ziplama").textContent = sayiYaz(d.ziplama);
   $("comelme").textContent = sayiYaz(d.comelme);
   $("pil").textContent     = d.pil === 255 ? "–" : "%" + d.pil;
@@ -1745,11 +1050,6 @@ async function baglanDugmesi() {
 
 function ayrildi() {
   komutKagidi = null;
-  if (rssiOrnekler) rssiOlcumBitir();
-  if (yurume) yurumeBitir();
-  if (yonOlc) yonOlcBitir();
-  taniGecmis = [];
-  taniAlinan = [];
   sonGecisSayac = null;
   $("sifirlaBtn").disabled = true;
   $("konumSifirlaBtn").disabled = true;
@@ -1904,18 +1204,6 @@ $("baglanBtn").addEventListener("click", baglanDugmesi);
 $("ayrilBtn").addEventListener("click", ayrilDugmesi);
 $("sifirlaBtn").addEventListener("click", sifirlaDugmesi);
 $("konumSifirlaBtn").addEventListener("click", konumSifirlaDugmesi);
-$("rssiBaslatBtn").addEventListener("click", rssiOlcumBaslat);
-$("yurumeBaslatBtn").addEventListener("click", yurumeBaslat);
-$("yurumeIsaretBtn").addEventListener("click", yurumeIsaret);
-$("yurumeBitirBtn").addEventListener("click", yurumeBitir);
-$("yurumeSilBtn").addEventListener("click", yurumeHepsiniSil);
-$("yurumeHepsiKopyaBtn").addEventListener("click", yurumeHepsiniKopyala);
-$("yonOlcGercekBtn").addEventListener("click", yonGercekAl);
-$("yonOlcBaslatBtn").addEventListener("click", yonOlcBaslat);
-$("yonOlcBitirBtn").addEventListener("click", yonOlcBitir);
-$("yonOlcSilBtn").addEventListener("click", yonOlcSil);
-yonOlcListele();
-yurumeListele();   /* acilista saklanan kayitlari goster */
 
 bugunuGoster();
 grafikCiz();
