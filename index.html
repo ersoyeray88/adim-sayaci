@@ -124,6 +124,7 @@ button:focus-visible { outline: 3px solid var(--vurgu); outline-offset: 2px; }
 .kutu .deger { font-size: 22px; font-weight: 700; }
 .kutu.genis { grid-column: 1 / -1; }
 .kutular.duz .kutu { background: none; padding: 0; }
+.bolge-alt { font-size: 13px; color: var(--soluk); }
 
 /* --- Konum --- */
 .konum-ust { display: flex; align-items: center; gap: 20px; }
@@ -256,6 +257,7 @@ button:focus-visible { outline: 3px solid var(--vurgu); outline-offset: 2px; }
       <div class="kutu genis"><span class="etiket">Yönü (referansa göre)</span><span id="konumYon" class="deger">–</span></div>
       <div class="kutu"><span class="etiket">Uzaklık</span><span id="uzaklik" class="deger">–</span></div>
       <div class="kutu"><span class="etiket">Yürünen yol</span><span id="yol" class="deger">–</span></div>
+      <div class="kutu genis"><span class="etiket">Bölge</span><span id="bolge" class="deger">–</span><span id="bolgeAlt" class="bolge-alt"></span></div>
     </div>
     <div id="jiroDurum" class="jiro-durum" hidden>
       <span>Jiroskop: <b id="jiroYazi">–</b></span>
@@ -590,11 +592,37 @@ function routerGuncelle(ort, son, rloc) {
  * Sayaclar 255'ten sonra 0'a doner; farki (a - b) & 255 ile aliyoruz. */
 const ROUTER_BAGLI = 0x80;
 
+/* 23.12: bolge = son gecilen / yakininda olunan router (MQTT 246 ile ayni).
+ * Paket: 0 'B', 1 sayac, 2-3 kimlik, 4 kaynak */
+const BOLGE_ADLARI = { "080D": "başlangıç", "A733": "gateway", "63B3": "üst kat" };
+const BOLGE_KAYNAK = { 1: "yanından geçtin", 2: "yanında durdun", 3: "güçlü sinyal", 4: "router yönleri" };
+let bolge = null;
+function bolgeGeldi(dv) {
+  const kimlik = dv.getUint16(2, true).toString(16).toUpperCase().padStart(4, "0");
+  const sayac = dv.getUint8(1);
+  if (!bolge || bolge.sayac !== sayac) bolge = { kimlik, sayac, kaynak: dv.getUint8(4), t: Date.now() };
+  bolgeCiz();
+}
+function bolgeCiz() {
+  if (!bolge) { $("bolge").textContent = "–"; $("bolgeAlt").textContent = "Henüz bir router'a uğramadın."; return; }
+  const ad = BOLGE_ADLARI[bolge.kimlik];
+  $("bolge").textContent = `Router ${bolge.kimlik}` + (ad ? ` (${ad})` : "");
+  const sn = Math.round((Date.now() - bolge.t) / 1000);
+  const sure = sn < 60 ? `${sn} sn` : `${Math.floor(sn / 60)} dk`;
+  $("bolgeAlt").textContent = `${BOLGE_KAYNAK[bolge.kaynak] || "?"} · ${sure} önce · MQTT'de ${parseInt(bolge.kimlik, 16)}`;
+}
+setInterval(() => { if (bolge) bolgeCiz(); }, 5000);
+
 function routerlarGeldi(olay) {
   const dv = olay.target.value;
   /* 25.11: ayni kagittan gecis olayi da gelir: 12 bayt ve ilk bayt 'G' */
   if (dv.byteLength === 12 && dv.getUint8(0) === 0x47) {
     gecisGeldi(dv);
+    return;
+  }
+  /* 23.12: bolge paketi: 5 bayt ve ilk bayt 'B' */
+  if (dv.byteLength === 5 && dv.getUint8(0) === 0x42) {
+    bolgeGeldi(dv);
     return;
   }
   /* 15.12: yonlerden konum paketi: 10 bayt ve ilk bayt 'K' */
